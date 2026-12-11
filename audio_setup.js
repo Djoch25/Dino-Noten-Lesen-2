@@ -52,7 +52,7 @@ const updatePitch = () => {
 
   const frequencyTest = yin(audioBuffer, sampleRate).frequency;
   const midiTest = (Math.round(12 * Math.log2(frequencyTest / 440)) + 69) || -1;
-  const volumeTest = getVolume(audioBuffer);
+  const volumeTest = Math.floor(getVolume(audioBuffer) * 10000);
 
   animeCtx.clearRect(200, 200, 400, 200);
   animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + volumeTest, 250, 250);
