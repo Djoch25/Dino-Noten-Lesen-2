@@ -61,9 +61,17 @@ const setAllCanvas = () => {
 	fadingCtx = setupCanvas(fadingCnv, 0, 0, WIDTH, HEIGHT, false)
 	fadingCtx.font = "bold " + SCORE_FONT_SIZE + "px Helvetica";
 
-	mainCnv.addEventListener("click", () => {
-		if (gameIsRunning) {
+	mainCnv.addEventListener("click", (event) => {
+		if (!gameIsRunning) return;
+
+		if (event.clientX > SCREEN_WIDTH / 2) {
+			const pos = scores[0].notes[midiTargetIndex];
+			checks.push(new Check(CHECK_OKAY, pos.x, pos.y, animeCtx));
+			
 			dino.jump(RELATIVE_NOTE_SPACING);
+		} else {
+			const pos = scores[0].notes[midiTargetIndex];
+			checks.push(new Check(CHECK_ERROR, pos.x, pos.y, animeCtx));
 		}
 	});
 }
