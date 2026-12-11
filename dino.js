@@ -4,7 +4,6 @@ const DINO_IMAGE_ELEVATION = 5
 const DINO_SPRINT_JUMP_SPEED = -10;
 const DINO_GRAVITY = 1;
 
-
 class Dino {
 	constructor(x, y, dim, cnv) {
 		this.cnv = cnv;
