@@ -66,6 +66,9 @@ const updatePitch = () => {
     const frequency = yin(audioBuffer, sampleRate).frequency;
     const midi = (Math.round(12 * Math.log2(frequency / 440)) + 69) || -1;
 
+    animeCtx.clearRect(200, 200, 200, 200);
+	  animeCtx.fillText(midi, 250, 250);
+   
     midiDelay++;
 
     if (midiDelay >= MIDI_DELAY_LENGTH) {
