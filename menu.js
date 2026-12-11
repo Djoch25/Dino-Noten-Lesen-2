@@ -23,7 +23,7 @@ const createDinoOverviewRoom = async() => {
 	document.body.style.backgroundColor = BACKGROUND_COLOR;
 
 	mainCtx.fillStyle = "#000000";
-	mainCtx.font = "250px Bravura";
+	mainCtx.font = SCALE * 250 + "px Bravura";
 	mainCtx.fillText("\ue050", WIDTH * 0.1, HEIGHT * 0.78);
 
 	const lineSpacing = HEIGHT * 0.12;
@@ -128,22 +128,35 @@ const createRulesMenu = (ctx) => {
 }
 
 const createSettingsMenu = (settings) => {
+	mainCtx.font = 40 * SCALE + "px Arial";
+
+	const tw1 = mainCtx.measureText("ZEIT LIMIT").width;
+	mainCtx.fillText("ZEIT LIMIT", WIDTH * 0.05 + tw1 * 0.5, HEIGHT * 0.375);
+	const tw2 = mainCtx.measureText("NOTEN WERTE").width;
+	mainCtx.fillText("NOTEN WERTE", WIDTH * 0.05 + tw2 * 0.5, HEIGHT * 0.675);
+
 	const btnSets = [];
 
-	btnSets[0] = new ButtonSet(["30 s", "45 s", "60 s", "90 s", "120 s"], SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.5, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, "Arial");
+	btnSets[0] = new ButtonSet(["30 s", "45 s", "60 s", "90 s", "120 s", "KEINE"], SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.5, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, "Arial");
 	btnSets[0].turnOffAll();
 	btnSets[0].turnOn(settings.timeIndex);
 
-	btnSets[1] = new ButtonSet(["\ue1d2", "\ue1d3", "\ue1d5", "\ue1d7", "MIX"], SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.75, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, "Bravura")
+	btnSets[1] = new ButtonSet(["\ue1d2", "\ue1d3", "\ue1d5", "\ue1d7", "MIX"], SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.8, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, "Bravura")
 	btnSets[1].turnOffAll();
 	btnSets[1].turnOn(settings.durationIndex);
 
 	const backBtn = new GuiButton("", SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.1, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, document.body, BACK_BUTTON_IMAGE_COORDS);
 
 	backBtn.addEventListener("click", () => {
+		mainCtx.clearRect(0, 0, WIDTH, HEIGHT);
+
 		SETTINGS.timeIndex = btnSets[0].btnOnIndex;
 		SETTINGS.time = parseInt(btnSets[0].names[SETTINGS.timeIndex]) * 1000;
 		SETTINGS.durationIndex = btnSets[1].btnOnIndex;
+
+		if (!SETTINGS.time) {
+			SETTINGS.time = Infinity;
+		}
 
 		let duration = "w";
 
@@ -195,5 +208,3 @@ const starter = () => {
 };
 
 starter();
-
-//const keyboard = new Keyboard(SCREEN_WIDTH, SCREEN_HEIGHT);
