@@ -10,7 +10,7 @@ class NoteSlider {
 		this.ctx = this.setupCanvas();
 		this.fontSize = fontSize;
 
-		this.score = new Score(this.cnv, this.fontSize);
+		this.score = new Score(this.cnv, this.fontSize / SCALE);
 		this.score.addStave(0, this.h * 0.33, this.w)
 		this.score.addClef(this.clef);
 		this.score.addNotes([this.note]);
@@ -144,20 +144,20 @@ const getNoteSliders = (noteSliderArray, type) => {
 
 	if (type === "treble") {
 		noteSliderArray[0] = new NoteSlider(SCREEN_WIDTH * 0.55, SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "c4", SCORE_FONT_SIZE);
-		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.7,  SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "g4", SCORE_FONT_SIZE);
+		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.75,  SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "g4", SCORE_FONT_SIZE);
 		
 		NoteSlider.entangle(noteSliderArray[0], noteSliderArray[1]);
 
 	} else if (type === "bass") {
 		noteSliderArray[0] = new NoteSlider(SCREEN_WIDTH * 0.55, SCREEN_HEIGHT * 0.25, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "c3", SCORE_FONT_SIZE);
-		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.7,  SCREEN_HEIGHT * 0.25, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "g3", SCORE_FONT_SIZE);
+		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.75,  SCREEN_HEIGHT * 0.25, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "g3", SCORE_FONT_SIZE);
 
 		NoteSlider.entangle(noteSliderArray[0], noteSliderArray[1]);	
 	} else if (type === "mixed") {
 		noteSliderArray[0] = new NoteSlider(SCREEN_WIDTH * 0.55, SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "c4", SCORE_FONT_SIZE);
-		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.7,  SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "g4", SCORE_FONT_SIZE);
+		noteSliderArray[1] = new NoteSlider(SCREEN_WIDTH * 0.75,  SCREEN_HEIGHT * 0.25,  SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "treble", "g4", SCORE_FONT_SIZE);
 		noteSliderArray[2] = new NoteSlider(SCREEN_WIDTH * 0.55, SCREEN_HEIGHT * 0.5, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "c3", SCORE_FONT_SIZE);
-		noteSliderArray[3] = new NoteSlider(SCREEN_WIDTH * 0.7,  SCREEN_HEIGHT * 0.5, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "g3", SCORE_FONT_SIZE);
+		noteSliderArray[3] = new NoteSlider(SCREEN_WIDTH * 0.75,  SCREEN_HEIGHT * 0.5, SCREEN_HEIGHT * 0.2, SCREEN_HEIGHT * 0.2, "bass",   "g3", SCORE_FONT_SIZE);
 
 		NoteSlider.entangle(noteSliderArray[0], noteSliderArray[1]);
 		NoteSlider.entangle(noteSliderArray[2], noteSliderArray[3]);
