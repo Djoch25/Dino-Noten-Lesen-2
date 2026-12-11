@@ -50,12 +50,13 @@ let midiCertificate = false;
 const updatePitch = () => {
   analyser.getFloatTimeDomainData(audioBuffer);
 
-  const frequency = yin(audioBuffer, sampleRate).frequency;
-  const midiTest = (Math.round(12 * Math.log2(frequency / 440)) + 69) || -1;
+  const frequencyTest = yin(audioBuffer, sampleRate).frequency;
+  const midiTest = (Math.round(12 * Math.log2(frequencyTest / 440)) + 69) || -1;
+  const volumeTest = getVolume(audioBuffer);
 
   animeCtx.clearRect(200, 200, 400, 200);
-  animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + midiCertificate, 250, 250);
-  animeCtx.fillText(allowVolumeDetection + " " + allowPitchDetection, 250, 300);
+  animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + volumeTest, 250, 250);
+  
 
   if (allowVolumeDetection) {
     const volume = getVolume(audioBuffer);
