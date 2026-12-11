@@ -42,7 +42,7 @@ const MIDI_DELAY_LENGTH = 2;
 let allowVolumeDetection = true;
 let allowPitchDetection = false;
 let prevVolume = 1;
-const volumeThreshold = 0.0001;
+const volumeThreshold = 0.0001 / 4;
 
 let midiDelay = 0;
 let midiCertificate = false;
@@ -50,12 +50,12 @@ let midiCertificate = false;
 const updatePitch = () => {
   analyser.getFloatTimeDomainData(audioBuffer);
 
-  const frequencyTest = yin(audioBuffer, sampleRate).frequency;
-  const midiTest = (Math.round(12 * Math.log2(frequencyTest / 440)) + 69) || -1;
-  const volumeTest = Math.floor(getVolume(audioBuffer) * 10000);
+  //const frequencyTest = yin(audioBuffer, sampleRate).frequency;
+  //const midiTest = (Math.round(12 * Math.log2(frequencyTest / 440)) + 69) || -1;
+  //const volumeTest = Math.floor(getVolume(audioBuffer) * 10000);
 
-  animeCtx.clearRect(200, 200, 400, 200);
-  animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + volumeTest, 250, 250);
+  //animeCtx.clearRect(200, 200, 400, 200);
+  //animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + volumeTest, 250, 250);
   
 
   if (allowVolumeDetection) {
