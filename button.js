@@ -211,6 +211,7 @@ class SelectableButton extends GuiButton {
 	}
 }
 
+
 class ButtonSet {
 	constructor(names, x, y, w, h, font = "Bravura") {
 		this.names = names;
@@ -227,6 +228,7 @@ class ButtonSet {
 		this.btnOnIndex = 0;
 
 		let maxName = "";
+		
 		for (let i = 0; i < this.names.length; i++) {
 			if (this.names[i].length > maxName.length) {
 				maxName = this.names[i];
