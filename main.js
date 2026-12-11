@@ -48,6 +48,7 @@ let midiTargetIndex = 0;
 let gameIsRunning = false;
 
 let dino;
+const checks = [];
 
 let time = TOTAL_TIME;
 let timeFromLastFrame = 0;
@@ -69,6 +70,7 @@ let backBtn, pauseBtn;
 
 const mainLoop = () => {
 	ID = requestAnimationFrame(mainLoop);
+
 	frameCounter++;
 
 	//time setting
@@ -89,12 +91,24 @@ const mainLoop = () => {
 		GuiButton.destroy(backBtn, pauseBtn);
 	}
 
-	if (level.staveNumber === 1 && currentMidiPitch === midiNoteSet[midiTargetIndex]) {
-		if (midiNoteSet[midiTargetIndex] === midiNoteSet[midiTargetIndex + 1]) {
-			workletNode.port.postMessage("stopYinDetection");
+	if (level.staveNumber === 1 && midiCertificate) {
+		if (currentMidiPitch === midiNoteSet[midiTargetIndex]) {
+
+			const pos = scores[0].notes[midiTargetIndex];
+			checks.push(new Check(CHECK_OKAY, pos.x, pos.y, animeCtx));
+
+			dino.jump(RELATIVE_NOTE_SPACING);
+
+		} else if (currentMidiPitch !== -1) {
+
+			const pos = scores[0].notes[midiTargetIndex];
+			
+			checks.push(new Check(CHECK_ERROR, pos.x, pos.y, animeCtx));
+
 		}
 
-		dino.jump(RELATIVE_NOTE_SPACING);
+		midiCertificate = false;
+		allowVolumeDetection = true;
 	}
 
 	dino.update(ID);
@@ -119,6 +133,13 @@ const mainLoop = () => {
 		midiNoteSet = scores[0].getNoteMidis();
 	}
 
+	for (let i = checks.length - 1; i >= 0; i--) {
+		if (checks[i].isOver()) {
+			checks[i].clear();
+			checks.splice(i, 1);
+		}
+	}
+
 	//graphics
 	if (!gameOver && ID % 8 === 0) {
 		const {x, y, w, h} = LIFE_BAR_DIM;
@@ -140,20 +161,16 @@ const mainLoop = () => {
 		animeCtx.fillStyle = level.color;
 		animeCtx.fillText(punteggioTotale, TILE_SIZE * 5.5 - punteggioW2, TILE_SIZE * 0.5 + punteggioH2);
 
-		
 		prevPunteggioTotale = punteggioTotale;
+	}
+
+	for (const check of checks) {
+		check.update(ID);
+		check.draw();
 	}
 
 	animeCtx.clearRect(dino.x - 50, dino.y - 50, dino.w + 100, dino.h + 100);
 	dino.draw();
-
-	//const midiDim = animeCtx.measureText(currentMidiPitch);
-	//const midiW2 = midiDim.width;
-	//const midiH2 = SCORE_FONT_SIZE / 2;
-		
-	//mainCtx.clearRect(TILE_SIZE * 7 - midiW2 * 2, TILE_SIZE * 0.5 - midiH2, midiW2 * 4, midiH2 * 2);
-	//mainCtx.fillText(currentMidiPitch, TILE_SIZE * 7 - midiW2, TILE_SIZE * 0.5 + midiH2);
-	
 }
 
 
