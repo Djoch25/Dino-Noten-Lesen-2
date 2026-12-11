@@ -6,7 +6,7 @@ const createArcadiaMenu = () => {
 	mainCtx.fillText("LEVEL PASSWORT HINZUFÜGEN:", WIDTH * 0.5, HEIGHT * 0.25);
 
 	const pswInput = document.createElement("span");
-	const w = SCREEN_WIDTH * 0.3;
+	const w = SCREEN_WIDTH * 0.4;
 	pswInput.style.position = "absolute";
 	pswInput.style.left = (SCREEN_WIDTH - w) * 0.5 + "px";
 	pswInput.style.top = SCREEN_HEIGHT * 0.35 + "px";
@@ -19,7 +19,7 @@ const createArcadiaMenu = () => {
 	document.body.appendChild(pswInput);
 
 	const keyboard = new Keyboard(pswInput);
-	
+
 	const backBtn = new GuiButton("", SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.1, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, document.body, BACK_BUTTON_IMAGE_COORDS);
 	const forwardBtn = new GuiButton("", SCREEN_WIDTH * 0.9, SCREEN_HEIGHT * 0.1, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, document.body, FORWARD_BUTTON_IMAGE_COORDS);
 	const skipBtn = new GuiButton("SKIP", SCREEN_WIDTH * 0.9, SCREEN_HEIGHT * 0.3, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, document.body, NORMAL_BUTTON_IMAGE_COORDS);
@@ -68,6 +68,10 @@ const createArcadiaMenu = () => {
 			mainCtx.clearRect(0, HEIGHT * 0.275, WIDTH, HEIGHT * 0.1);
 			mainCtx.fillText("Dieses Passwort ist falsch!", WIDTH * 0.5, HEIGHT * 0.325);
 		}
+	});
+
+	keyboard.btns[27].addEventListener("click", () => {
+		forwardBtn.btn.click();
 	});
 
 	skipBtn.addEventListener("click", () => {
