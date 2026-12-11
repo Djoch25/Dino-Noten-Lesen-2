@@ -52,7 +52,7 @@ const updatePitch = () => {
 
   animeCtx.clearRect(200, 200, 200, 200);
   animeCtx.fillText(currentMidiPitch + " " + midiCertificate, 250, 250);
-  animeCtx.fillText(allowVolumeDetection + " " + allowPitchDetection, 250, 300);
+  animeCtx.fillText(allowVolumeDetection + " " + allowPitchDetection, 250, 350);
 
   if (allowVolumeDetection) {
     const volume = getVolume(audioBuffer);
