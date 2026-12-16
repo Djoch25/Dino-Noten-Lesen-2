@@ -37,7 +37,7 @@ const startMic = async() => {
 }
 
 const audioBuffer = new Float32Array(BUFFER_SIZE);
-const MIDI_DELAY_LENGTH = 3;
+const MIDI_DELAY_LENGTH = 5;
 
 let allowVolumeDetection = true;
 let allowPitchDetection = false;
