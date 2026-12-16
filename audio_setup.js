@@ -38,6 +38,7 @@ const startMic = async() => {
 
 const audioBuffer = new Float32Array(BUFFER_SIZE);
 const MIDI_DELAY_LENGTH = 5;
+const midiDelayBuffer = new Int8Array(MIDI_DELAY_LENGTH);
 
 let allowVolumeDetection = true;
 let allowPitchDetection = false;
@@ -66,11 +67,18 @@ const updatePitch = () => {
     const frequency = yin(audioBuffer, sampleRate).frequency;
     const midi = (Math.round(12 * Math.log2(frequency / 440)) + 69) || -1;
 
-    midiDelay++;
+    midiDelayBuffer[midiDelay++] = midi;
+
+    currentMidiPitch = -1;
 
     if (midiDelay >= MIDI_DELAY_LENGTH) {
 
-        currentMidiPitch = midi;
+        for (let i = 0; i < MIDI_DELAY_LENGTH; i++) {
+            if (midiDelayBuffer[i] > 0) {
+                currentMidiPitch = midi;
+                break;
+            }
+        }
 
         midiDelay = 0;
         midiCertificate = true;
@@ -135,7 +143,7 @@ const stopMic = async () => {
     clearInterval(AUDIO_ID);
 };
 
-const yin = (buffer, sampleRate, maxLag = 1000, threshold = 0.05) => {
+const yin = (buffer, sampleRate, maxLag = 1024, threshold = 0.05) => {
     const len = buffer.length;
 
     // 1. Difference Function
