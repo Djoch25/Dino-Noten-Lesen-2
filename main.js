@@ -171,6 +171,9 @@ const mainLoop = () => {
 
 	animeCtx.clearRect(dino.x - 50, dino.y - 50, dino.w + 100, dino.h + 100);
 	dino.draw();
+
+	animeCtx.clearRect(150, 150, 700, 300);
+	animeCtx.fillText(midiDelayBuffer, 200, 200);
 }
 
 
