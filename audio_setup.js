@@ -33,30 +33,22 @@ const startMic = async() => {
   analyser.fftSize = BUFFER_SIZE;
   source.connect(analyser);
 
-  AUDIO_ID = setInterval(updatePitch, 50);
+  AUDIO_ID = setInterval(onAudioProcess, 50);
 }
 
 const audioBuffer = new Float32Array(BUFFER_SIZE);
-const MIDI_DELAY_LENGTH = 2;
+const MIDI_DELAY_LENGTH = 3;
 
 let allowVolumeDetection = true;
 let allowPitchDetection = false;
 let prevVolume = 1;
-const volumeThreshold = 0.0001 / 4;
+let volumeThreshold = 0.0001;
 
 let midiDelay = 0;
 let midiCertificate = false;
 
 const updatePitch = () => {
   analyser.getFloatTimeDomainData(audioBuffer);
-
-  const frequencyTest = yin(audioBuffer, sampleRate).frequency;
-  const midiTest = (Math.round(12 * Math.log2(frequencyTest / 440)) + 69) || -1;
-  const volumeTest = Math.floor(getVolume(audioBuffer) * 10000);
-
-  animeCtx.clearRect(200, 200, 400, 200);
-  animeCtx.fillText(currentMidiPitch + " " + midiTest + " " + volumeTest, 250, 250);
-  
 
   if (allowVolumeDetection) {
     const volume = getVolume(audioBuffer);
@@ -73,7 +65,7 @@ const updatePitch = () => {
   if (allowPitchDetection) {
     const frequency = yin(audioBuffer, sampleRate).frequency;
     const midi = (Math.round(12 * Math.log2(frequency / 440)) + 69) || -1;
-	  
+
     midiDelay++;
 
     if (midiDelay >= MIDI_DELAY_LENGTH) {
@@ -86,6 +78,38 @@ const updatePitch = () => {
     }
   }
 }
+
+const updateVolumeForThreshold = () => {
+    analyser.getFloatTimeDomainData(audioBuffer);
+
+    const volume = getVolume(audioBuffer);
+    const db = 10 * Math.log10(volume);
+    const barHeight = HEIGHT * 0.7;
+    const volumeBarHeight = Math.max(0, (1 + db / 60) * barHeight);
+
+    const sliderNormalized = +slider.value / 100 - 1;
+    const sliderHeight = -sliderNormalized * barHeight;
+
+    const dbThreshold = sliderNormalized * 60;
+    volumeThreshold = 10 ** (dbThreshold / 10);
+
+    const frequency = yin(audioBuffer, sampleRate).frequency;
+    const midi = (Math.round(12 * Math.log2(frequency / 440)) + 69) || -1;
+
+    mainCtx.fillStyle = BACKGROUND_COLOR;
+    mainCtx.fillRect(WIDTH * 0.6, HEIGHT * 0.25, WIDTH * 0.4, HEIGHT);
+    mainCtx.fillStyle = COLOR;
+    mainCtx.fillRect(WIDTH * 0.77, HEIGHT * 0.25, WIDTH * 0.16, barHeight);
+    mainCtx.fillStyle = "#ff0033";
+    mainCtx.fillRect(WIDTH * 0.77, HEIGHT * 0.95, WIDTH * 0.16, -volumeBarHeight);
+    mainCtx.fillText(volumeThreshold.toFixed(6), WIDTH * 0.85, HEIGHT * 0.3);
+    mainCtx.fillText(volume.toFixed(6), WIDTH * 0.85, HEIGHT * 0.35);
+    mainCtx.fillText(midi, WIDTH * 0.85, HEIGHT * 0.4);
+    mainCtx.fillStyle = "#0033ff";
+    mainCtx.fillRect(WIDTH * 0.75, sliderHeight + HEIGHT * 0.25, WIDTH * 0.2, 15);
+}
+
+let onAudioProcess = updatePitch;
 
 const stopMic = async () => {
     stream?.getTracks().forEach((track) => track.stop());
