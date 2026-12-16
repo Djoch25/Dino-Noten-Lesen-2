@@ -127,13 +127,19 @@ const createRulesMenu = (ctx) => {
 	});
 }
 
-const createSettingsMenu = (settings) => {
+const slider = document.createElement("input");
+slider.type = "range";
+
+const createSettingsMenu = async(settings) => {
 	mainCtx.font = 40 * SCALE + "px Arial";
 
 	const tw1 = mainCtx.measureText("ZEIT LIMIT").width;
 	mainCtx.fillText("ZEIT LIMIT", WIDTH * 0.05 + tw1 * 0.5, HEIGHT * 0.375);
 	const tw2 = mainCtx.measureText("NOTEN WERTE").width;
 	mainCtx.fillText("NOTEN WERTE", WIDTH * 0.05 + tw2 * 0.5, HEIGHT * 0.675);
+	mainCtx.fillText("VOLUME", WIDTH * 0.85, HEIGHT * 0.1);
+	mainCtx.fillText("THRESHOLD", WIDTH * 0.85, HEIGHT * 0.1 + parseInt(mainCtx.font));
+	mainCtx.fillText("ANPASSUNG", WIDTH * 0.85, HEIGHT * 0.1 + 2 * parseInt(mainCtx.font));
 
 	const btnSets = [];
 
@@ -144,11 +150,39 @@ const createSettingsMenu = (settings) => {
 	btnSets[1] = new ButtonSet(["\ue1d2", "\ue1d3", "\ue1d5", "\ue1d7", "MIX"], SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.8, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, "Bravura")
 	btnSets[1].turnOffAll();
 	btnSets[1].turnOn(settings.durationIndex);
+	btnSets[1].btns[4].btn.style.font = parseInt(btnSets[1].btns[4].btn.style.font) + "px Arial";
+	
+	slider.style.position = "absolute";
+	
+	slider.style.width = SCREEN_HEIGHT * 0.7 + "px";
+	slider.style.height = SCREEN_WIDTH * 0.1 + "px";
+	
+	slider.style.left = SCREEN_WIDTH * 0.85 + "px";
+	slider.style.top = SCREEN_HEIGHT * 0.6 + "px";
+	
+	slider.style.transform = "translate(-50%, -50%) rotate(-90deg)";
+	slider.style.transformOrigin = "center";
+	
+	slider.style.opacity = "0";
+	
+	document.body.appendChild(slider);
+	
+	if (!ignoreMic) {
+		onAudioProcess = await updateVolumeForThreshold;
+
+		startMic();
+	}
 
 	const backBtn = new GuiButton("", SCREEN_WIDTH * 0.1, SCREEN_HEIGHT * 0.1, SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1, document.body, BACK_BUTTON_IMAGE_COORDS);
 
 	backBtn.addEventListener("click", () => {
-		mainCtx.clearRect(0, 0, WIDTH, HEIGHT);
+		slider.remove();
+		onAudioProcess = updatePitch;
+
+		stopMic().then(() => {
+			mainCtx.clearRect(0, 0, WIDTH, HEIGHT);
+			createDinoOverviewRoom();
+		});		
 
 		SETTINGS.timeIndex = btnSets[0].btnOnIndex;
 		SETTINGS.time = parseInt(btnSets[0].names[SETTINGS.timeIndex]) * 1000;
@@ -173,8 +207,6 @@ const createSettingsMenu = (settings) => {
 
 		for (const btnSet of btnSets) btnSet.destroy();
 		GuiButton.destroy(backBtn);
-
-		createDinoOverviewRoom();
 	});
 }
 
@@ -195,7 +227,7 @@ const starter = () => {
 				startMic().then(() => {
 					for (const btn of scaleBtns) document.body.appendChild(btn);
 					document.body.requestFullscreen();
-					stopMic();
+					setTimeout(stopMic, 1000);
 				});
 			} else {
 				ignoreMic = true;
