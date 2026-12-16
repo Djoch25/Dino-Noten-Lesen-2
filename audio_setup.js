@@ -80,7 +80,7 @@ const updatePitch = () => {
             }
         }
     */
-        currentMidiPitch = midiDelayBuffer[2];
+        currentMidiPitch = midiDelayBuffer[4];
 
         midiDelay = 0;
         midiCertificate = true;
