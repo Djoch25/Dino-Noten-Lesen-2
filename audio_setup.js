@@ -33,7 +33,7 @@ const startMic = async() => {
   analyser.fftSize = BUFFER_SIZE;
   source.connect(analyser);
 
-  AUDIO_ID = setInterval(onAudioProcess, 50);
+  AUDIO_ID = setInterval(onAudioProcess, 35);
 }
 
 const audioBuffer = new Float32Array(BUFFER_SIZE);
@@ -145,7 +145,7 @@ const stopMic = async () => {
     clearInterval(AUDIO_ID);
 };
 
-const yin = (buffer, sampleRate, maxLag = 1024, threshold = 0.05) => {
+const yin = (buffer, sampleRate, maxLag = 1024, threshold = 0.075) => {
     const len = buffer.length;
 
     // 1. Difference Function
