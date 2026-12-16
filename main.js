@@ -95,7 +95,7 @@ const mainLoop = () => {
 		if (currentMidiPitch === midiNoteSet[midiTargetIndex]) {
 
 			const pos = scores[0].notes[midiTargetIndex];
-			checks.push(new Check(CHECK_OKAY, pos.x, pos.y, animeCtx));
+			if (!dino.isJumping) checks.push(new Check(CHECK_OKAY, pos.x, pos.y, animeCtx));
 
 			dino.jump(RELATIVE_NOTE_SPACING);
 
