@@ -164,6 +164,10 @@ const createSettingsMenu = async(settings) => {
 	slider.style.transformOrigin = "center";
 	
 	slider.style.opacity = "0";
+
+	slider.addEventListener("touchmove", (event) => {
+		event.preventDefault();
+	}, {passive: false});
 	
 	document.body.appendChild(slider);
 	
