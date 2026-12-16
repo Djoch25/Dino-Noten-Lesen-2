@@ -145,7 +145,7 @@ const stopMic = async () => {
     clearInterval(AUDIO_ID);
 };
 
-const yin = (buffer, sampleRate, maxLag = 1024, threshold = 0.075) => {
+const yin = (buffer, sampleRate, maxLag = 1024, threshold = 0.2) => {
     const len = buffer.length;
 
     // 1. Difference Function
