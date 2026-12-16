@@ -37,7 +37,7 @@ const startMic = async() => {
 }
 
 const audioBuffer = new Float32Array(BUFFER_SIZE);
-const MIDI_DELAY_LENGTH = 3;
+const MIDI_DELAY_LENGTH = 7;
 const midiDelayBuffer = new Int8Array(MIDI_DELAY_LENGTH);
 
 let allowVolumeDetection = true;
@@ -73,12 +73,14 @@ const updatePitch = () => {
 
     if (midiDelay >= MIDI_DELAY_LENGTH) {
 
-        for (let i = 0; i < MIDI_DELAY_LENGTH; i++) {
+      /*    for (let i = 0; i < MIDI_DELAY_LENGTH; i++) {
             if (midiDelayBuffer[i] > 0) {
                 currentMidiPitch = midi;
                 break;
             }
         }
+    */
+        currentMidiPitch = midiDelayBuffer[2];
 
         midiDelay = 0;
         midiCertificate = true;
