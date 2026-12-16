@@ -8,6 +8,7 @@ const SCREEN_WIDTH = Math.max(screen.width, screen.height);
 const SCREEN_HEIGHT = Math.min(screen.width, screen.height);
 
 const BACKGROUND_COLOR = "#55ff55";
+const COLOR = "#ffff33";
 
 let WIDTH, HEIGHT;
 let SCORE_FONT_SIZE, RELATIVE_NOTE_SPACING;
