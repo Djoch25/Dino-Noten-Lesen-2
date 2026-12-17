@@ -92,7 +92,9 @@ const mainLoop = () => {
 	}
 
 	if (level.staveNumber === 1 && midiCertificate) {
-		if (currentMidiPitch === midiNoteSet[midiTargetIndex]) {
+		const midiTarget = midiNoteSet[midiTargetIndex];
+		
+		if (currentMidiPitch === midiTarget || currentMidiPitch + 12 === midiTarget || currentMidiPitch - 12 === midiTarget) {
 
 			const pos = scores[0].notes[midiTargetIndex];
 			if (!dino.isJumping) checks.push(new Check(CHECK_OKAY, pos.x, pos.y, animeCtx));
