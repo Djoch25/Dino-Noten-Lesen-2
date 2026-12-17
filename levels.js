@@ -244,7 +244,7 @@ const prepareLevelForArcadia = (level, levelIndex) => {
 const passwords = [
 	"ALPAKA", //2
 	"BARRAKUDA", //3
-	"CHAMELEON", //4
+	"CHAMAELEON", //4
 	"DROMEDAR", //5
 	"EIDECHSE", //6
 	"FAULTIER",//7
