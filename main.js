@@ -91,16 +91,6 @@ const mainLoop = () => {
 		GuiButton.destroy(backBtn, pauseBtn);
 	}
 
-	//DA CONTROLLARE ED EVENTUALMENTE ELIMINARE 
-	if (midiTargetIndex > 0) {
-		const mt = midiNoteSet[midiTargetIndex];
-		const pmt = midiNoteSet[midiTargetIndex - 1];
-
-		if (mt !== pmt) {
-			allowPitchDetection = true;
-		}
-	}
-
 	if (level.staveNumber === 1 && midiCertificate) {
 		const midiTarget = midiNoteSet[midiTargetIndex];
 		
